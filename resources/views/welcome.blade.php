@@ -21,6 +21,11 @@
         <style>
             body {
                 font-family: 'Poppins', sans-serif;
+                background-image: url('/images/bg.png');
+                background-size: cover;
+                background-position: center;git
+                background-attachment: fixed;
+                background-repeat: no-repeat;
             }
         </style>
 
