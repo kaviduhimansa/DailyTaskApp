@@ -79,13 +79,19 @@
                 @endforeach
 
                {{-- Modern Inline Task Input Form --}}
+               {{-- Modern Inline Task Input Form with Calendar --}}
                 <form action="/SaveTask" method="POST" class="mb-5">
                     @csrf
                     <div class="input-group input-group-lg shadow-sm rounded-pill overflow-hidden bg-white border">
-                        <input type="text" class="form-control border-0 px-4 shadow-none" name="task" placeholder="What do you need to do today?">
-                        <button class="btn btn-primary px-4 fw-bold" type="submit">SAVE</button>
                         
-                        {{-- CHANGED: This is now a red "Clear All" button that deletes everything --}}
+                        {{-- Task Name Input --}}
+                        <input type="text" class="form-control border-0 px-4 shadow-none" name="task" placeholder="What do you need to do today?" required>
+                        
+                        {{-- NEW: Simple Calendar / Date Input --}}
+                        <input type="date" class="form-control border-0 border-start shadow-none text-muted" name="task_date" style="max-width: 170px;" required>
+                        
+                        {{-- Buttons --}}
+                        <button class="btn btn-primary px-4 fw-bold" type="submit">SAVE</button>
                         <a href="/deleteall" class="btn btn-danger px-4 border-start fw-bold text-decoration-none d-flex align-items-center" onclick="return confirm('Are you sure you want to delete ALL tasks? This cannot be undone!')">
                             CLEAR ALL
                         </a>
