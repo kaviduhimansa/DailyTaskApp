@@ -74,5 +74,10 @@ public function updateview($id)
 
         return redirect('/task'); // Go back to the main list
     }
-
+public function deleteAll() {
+    // This deletes all tasks from the database and resets the IDs
+    Task::truncate(); 
+    
+    return redirect()->back();
+}
 }

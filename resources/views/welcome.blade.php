@@ -17,13 +17,14 @@
             @vite(['resources/css/app.css', 'resources/js/app.js'])
         @endif
 
-        {{-- 3. NEW: CSS TO APPLY THE FONT --}}
+        
+       {{-- 3. NEW: CSS TO APPLY THE FONT --}}
         <style>
             body {
                 font-family: 'Poppins', sans-serif;
                 background-image: url('/images/bg.png');
                 background-size: cover;
-                background-position: center;git
+                background-position: center; /* Removed the accidental 'git' here */
                 background-attachment: fixed;
                 background-repeat: no-repeat;
             }

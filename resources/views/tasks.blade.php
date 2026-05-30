@@ -78,16 +78,19 @@
                     </div>
                 @endforeach
 
-                {{-- Modern Inline Task Input Form --}}
+               {{-- Modern Inline Task Input Form --}}
                 <form action="/SaveTask" method="POST" class="mb-5">
                     @csrf
                     <div class="input-group input-group-lg shadow-sm rounded-pill overflow-hidden bg-white border">
                         <input type="text" class="form-control border-0 px-4 shadow-none" name="task" placeholder="What do you need to do today?">
                         <button class="btn btn-primary px-4 fw-bold" type="submit">SAVE</button>
-                        <button class="btn btn-light px-4 border-start text-secondary fw-bold" type="reset">CLEAR</button>
+                        
+                        {{-- CHANGED: This is now a red "Clear All" button that deletes everything --}}
+                        <a href="/deleteall" class="btn btn-danger px-4 border-start fw-bold text-decoration-none d-flex align-items-center" onclick="return confirm('Are you sure you want to delete ALL tasks? This cannot be undone!')">
+                            CLEAR ALL
+                        </a>
                     </div>
                 </form>
-
                 {{-- Clean Task Table --}}
                {{-- Clean Task Table --}}
                 <div class="table-wrapper">
