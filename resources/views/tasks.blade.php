@@ -89,6 +89,7 @@
                 </form>
 
                 {{-- Clean Task Table --}}
+               {{-- Clean Task Table --}}
                 <div class="table-wrapper">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle">
@@ -96,6 +97,7 @@
                                 <tr>
                                     <th class="ps-4">ID</th>
                                     <th>Task</th>
+                                    <th>Time Added</th> {{-- NEW: Time Header --}}
                                     <th>Status</th>
                                     <th class="pe-4 text-end">Action</th>
                                 </tr>
@@ -109,7 +111,12 @@
                                         {{-- 2. Task Name --}}
                                         <td class="fw-medium text-dark">{{ $task->task }}</td>
 
-                                        {{-- 3. Status --}}
+                                        {{-- 3. Time Added (Formatted as 12-hour AM/PM) --}}
+                                        <td class="text-muted small fw-medium">
+                                            {{ $task->created_at->format('h:i A') }}
+                                        </td>
+
+                                        {{-- 4. Status --}}
                                         <td>
                                             @if($task->iscompleted)
                                                 <span class="badge rounded-pill bg-success px-3 py-2 shadow-sm">Completed</span>
@@ -118,7 +125,7 @@
                                             @endif
                                         </td>
 
-                                        {{-- 4. Action (Buttons) --}}
+                                        {{-- 5. Action (Buttons) --}}
                                         <td class="pe-4 text-end">
                                             @if($task->iscompleted)
                                                 <a href="/markasnotcompleted/{{$task->id}}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Revert</a>
@@ -135,12 +142,6 @@
                         </table>
                     </div>
                 </div>
-                
-            </div>
-        </div>
-    </div>
-</div>
-
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
