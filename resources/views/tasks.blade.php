@@ -62,7 +62,10 @@
     
 <div class="container mt-5 mb-5 glass-container">
     <div class="text-center mb-5">
-        <h1 class="page-title mb-4">Daily Tasks</h1>
+        
+        <a href="/" class="text-decoration-none">
+            <h1 class="page-title mb-4">Daily Tasks</h1>
+        </a>
         
         <div class="row justify-content-center">
             <div class="col-md-10">
