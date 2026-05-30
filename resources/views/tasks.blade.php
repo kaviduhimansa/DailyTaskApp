@@ -8,100 +8,136 @@
     
     <style>
         body {
-            /* Uses Laravel's asset() helper to point to public/images/task_bg.png */
             background-image: url('{{ asset("images/task_bg.png") }}');
-            background-size: cover; /* Ensures the image covers the whole screen */
-            background-position: center; /* Centers the image */
-            background-repeat: no-repeat; /* Prevents the image from repeating */
-            background-attachment: fixed; /* Keeps the background static when scrolling */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         
-        /* Added a slight background to the container to make text readable */
+        /* Modern Glassmorphism Container */
         .glass-container {
-            background-color: rgba(255, 255, 255, 0.85); 
-            border-radius: 15px;
-            padding: 30px;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.65); 
+            backdrop-filter: blur(12px); /* Creates the frosted glass look */
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Styling the heading */
+        .page-title {
+            font-weight: 700;
+            color: #2c3e50;
+            letter-spacing: -0.5px;
+        }
+
+        /* Smooth Table Container */
+        .table-wrapper {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Make table background transparent so the wrapper handles it */
+        .table {
+            --bs-table-bg: transparent; 
+            margin-bottom: 0;
+        }
+        
+        .table thead th {
+            color: #5c6bc0; /* Soft modern blue */
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 0.5px;
+            border-bottom: 2px solid #e2e8f0;
         }
     </style>
 </head>
 <body>
     
-<div class="container mt-5 glass-container">
-    <div class="text-center mb-4">
-        <h1>Daily Tasks</h1>
-        <div class="row">
-            <div class="col-md-12">
+<div class="container mt-5 mb-5 glass-container">
+    <div class="text-center mb-5">
+        <h1 class="page-title mb-4">Daily Tasks</h1>
+        
+        <div class="row justify-content-center">
+            <div class="col-md-10">
                 
                 {{-- Error Message Display --}}
                 @foreach($errors->all() as $error)
-                    <div class="alert alert-danger" role="alert">
+                    <div class="alert alert-danger alert-dismissible fade show rounded-4" role="alert">
                         {{ $error }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
                     </div>
                 @endforeach
 
-                {{-- Task Input Form --}}
-                <form action="/SaveTask" method="POST">
+                {{-- Modern Inline Task Input Form --}}
+                <form action="/SaveTask" method="POST" class="mb-5">
                     @csrf
-                    <input type="text" class="form-control" name="task" placeholder="Enter your Task Here">
-                    <br>
-                    <input type="submit" class="btn btn-primary" value="SAVE">
-                    <input type="reset" class="btn btn-warning" value="CLEAR">
+                    <div class="input-group input-group-lg shadow-sm rounded-pill overflow-hidden bg-white border">
+                        <input type="text" class="form-control border-0 px-4 shadow-none" name="task" placeholder="What do you need to do today?">
+                        <button class="btn btn-primary px-4 fw-bold" type="submit">SAVE</button>
+                        <button class="btn btn-light px-4 border-start text-secondary fw-bold" type="reset">CLEAR</button>
+                    </div>
                 </form>
-                <br>
 
-                {{-- Task Table --}}
-               <table class="table table-dark table-striped">
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Task</th>
-            <th>Status</th>
-            <th>Action</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach($tasks as $task)
-            <tr>
-                {{-- 1. ID --}}
-                <td>{{ $task->id }}</td>
-                
-                {{-- 2. Task Name --}}
-                <td>{{ $task->task }}</td>
+                {{-- Clean Task Table --}}
+                <div class="table-wrapper">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th class="ps-4">ID</th>
+                                    <th>Task</th>
+                                    <th>Status</th>
+                                    <th class="pe-4 text-end">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach($tasks as $task)
+                                    <tr>
+                                        {{-- 1. ID --}}
+                                        <td class="ps-4 text-muted fw-bold">#{{ $task->id }}</td>
+                                        
+                                        {{-- 2. Task Name --}}
+                                        <td class="fw-medium text-dark">{{ $task->task }}</td>
 
-                {{-- 3. Status (The Badge) --}}
-                <td>
-                    @if($task->iscompleted)
-                        <span class="badge bg-success">Completed</span>
-                    @else
-                        <span class="badge bg-warning text-dark">Not Completed</span>
-                    @endif
-                </td>
+                                        {{-- 3. Status --}}
+                                        <td>
+                                            @if($task->iscompleted)
+                                                <span class="badge rounded-pill bg-success px-3 py-2 shadow-sm">Completed</span>
+                                            @else
+                                                <span class="badge rounded-pill bg-warning text-dark px-3 py-2 shadow-sm">Pending</span>
+                                            @endif
+                                        </td>
 
-                {{-- 4. Action (Buttons) --}}
-                <td>
-                    {{-- Toggle Button --}}
-                    @if($task->iscompleted)
-                        <a href="/markasnotcompleted/{{$task->id}}" class="btn btn-danger btn-sm">Mark Not Completed</a>
-                    @else
-                        <a href="/markascompleted/{{$task->id}}" class="btn btn-primary btn-sm">Mark As Completed</a>
-                    @endif
+                                        {{-- 4. Action (Buttons) --}}
+                                        <td class="pe-4 text-end">
+                                            @if($task->iscompleted)
+                                                <a href="/markasnotcompleted/{{$task->id}}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Revert</a>
+                                            @else
+                                                <a href="/markascompleted/{{$task->id}}" class="btn btn-success btn-sm rounded-pill px-3 shadow-sm">Complete</a>
+                                            @endif
 
-                    {{-- Delete Button --}}
-                    <a href="/delete/{{$task->id}}" class="btn btn-warning btn-sm ms-2">Delete</a>
-
-                    {{-- Update Button --}}
-                    <a href="/updateview/{{$task->id}}" class="btn btn-warning btn-sm">Update</a>
-                </td>
-            </tr>
-        @endforeach
-    </tbody>
-</table>
+                                            <a href="/updateview/{{$task->id}}" class="btn btn-info btn-sm text-white rounded-pill px-3 ms-1 shadow-sm">Edit</a>
+                                            <a href="/delete/{{$task->id}}" class="btn btn-danger btn-sm rounded-pill px-3 ms-1 shadow-sm">Delete</a>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
                 
             </div>
         </div>
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
