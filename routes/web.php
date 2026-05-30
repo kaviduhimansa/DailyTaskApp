@@ -27,3 +27,4 @@ Route::get('/updateview/{id}', [TaskController::class, 'updateview']);
 Route::post('/updatetask', [TaskController::class, 'updatetask']);
 
 Route::get('/deleteall', [App\Http\Controllers\TaskController::class, 'deleteAll']);
+Route::post('/updatetasks', [App\Http\Controllers\TaskController::class, 'updateTask']);

@@ -13,11 +13,14 @@ return new class extends Migration
     {
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
-
-        $table->string('task'); 
-        $table->boolean('iscompleted')->default(0);
-
-
+            
+            $table->string('task'); 
+            
+            // NEW: This is the column that was missing!
+            $table->date('task_date')->nullable(); 
+            
+            $table->boolean('iscompleted')->default(0);
+            
             $table->timestamps();
         });
     }
