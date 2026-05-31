@@ -74,6 +74,23 @@
     </head>
     <body>
         
+        {{-- Auth Navigation Buttons (Top Right) --}}
+        <div class="position-absolute top-0 end-0 p-4" style="z-index: 100;">
+            @if (Route::has('login'))
+                @auth
+                    {{-- If logged in, show Dashboard button --}}
+                    <a href="{{ url('/dashboard') }}" class="btn btn-outline-primary fw-bold rounded-pill px-4 shadow-sm bg-white">Dashboard</a>
+                @else
+                    {{-- If NOT logged in, show Login and Sign Up --}}
+                    <a href="{{ route('login') }}" class="btn btn-outline-primary fw-bold rounded-pill px-4 me-2 shadow-sm bg-white">Log in</a>
+
+                    @if (Route::has('register'))
+                        <a href="{{ route('register') }}" class="btn btn-primary fw-bold rounded-pill px-4 shadow-sm">Sign up</a>
+                    @endif
+                @endauth
+            @endif
+        </div>
+
         {{-- Updated Layout: Two Columns --}}
         <div class="container min-vh-100 d-flex align-items-center">
             <div class="row w-100 align-items-center">
