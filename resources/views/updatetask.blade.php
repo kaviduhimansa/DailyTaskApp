@@ -56,7 +56,8 @@
         @endforeach
 
         {{-- Form --}}
-        <form action="/updatetasks" method="POST">
+        {{-- Uses the named route to prevent 404 URL mismatch errors --}}
+        <form action="{{ route('task.update') }}" method="POST">
             @csrf
             
             {{-- Hidden input to pass the ID of the task being updated --}}
@@ -78,8 +79,8 @@
             <div class="d-flex justify-content-center gap-3">
                 <button type="submit" class="btn btn-primary btn-lg rounded-pill px-5 shadow-sm fw-bold">Update</button>
                 
-                {{-- Cancel button acts as a link back to the main tasks page --}}
-                <a href="/task" class="btn btn-light btn-lg rounded-pill px-5 shadow-sm fw-bold text-secondary">Cancel</a>
+                {{-- Returns to dashboard --}}
+                <a href="/dashboard" class="btn btn-light btn-lg rounded-pill px-5 shadow-sm fw-bold text-secondary">Cancel</a>
             </div>
         </form>
 

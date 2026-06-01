@@ -99,7 +99,6 @@
                 <div class="col-md-6 text-center text-md-start mb-5 mb-md-0 ps-md-5">
                     <h1 class="display-3 fw-bold mb-4" style="color: #2c3e50; letter-spacing: -2px;">Daily Task App</h1>
                     <p class="lead text-muted mb-5 fw-medium" style="max-width: 400px;">Organize your day, track your goals, and get things done efficiently.</p>
-                    <a href="/task" class="btn btn-primary btn-lg rounded-pill px-5 py-3 shadow fw-bold">View Tasks</a>
                 </div>
 
                 {{-- RIGHT SIDE: Smaller Calendar --}}
