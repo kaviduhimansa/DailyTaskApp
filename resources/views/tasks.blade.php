@@ -56,6 +56,29 @@
             letter-spacing: 0.5px;
             border-bottom: 2px solid #e2e8f0;
         }
+
+        /* NEW: Due date badge styling */
+        .due-date-badge {
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 8px;
+        }
+
+        .due-date-overdue {
+            background-color: #fdecea;
+            color: #c0392b;
+        }
+
+        .due-date-today {
+            background-color: #fff8e1;
+            color: #b8860b;
+        }
+
+        .due-date-upcoming {
+            background-color: #eaf6ec;
+            color: #2e7d32;
+        }
     </style>
 </head>
 <body>
@@ -78,7 +101,6 @@
                     </div>
                 @endforeach
 
-               {{-- Modern Inline Task Input Form --}}
                {{-- Modern Inline Task Input Form with Calendar --}}
                 <form action="/SaveTask" method="POST" class="mb-5">
                     @csrf
@@ -87,7 +109,7 @@
                         {{-- Task Name Input --}}
                         <input type="text" class="form-control border-0 px-4 shadow-none" name="task" placeholder="What do you need to do today?" required>
                         
-                        {{-- NEW: Simple Calendar / Date Input --}}
+                        {{-- Simple Calendar / Date Input --}}
                         <input type="date" class="form-control border-0 border-start shadow-none text-muted" name="task_date" style="max-width: 170px;" required>
                         
                         {{-- Buttons --}}
@@ -97,8 +119,8 @@
                         </a>
                     </div>
                 </form>
+
                 {{-- Clean Task Table --}}
-               {{-- Clean Task Table --}}
                 <div class="table-wrapper">
                     <div class="table-responsive">
                         <table class="table table-hover align-middle">
@@ -106,7 +128,8 @@
                                 <tr>
                                     <th class="ps-4">ID</th>
                                     <th>Task</th>
-                                    <th>Time Added</th> {{-- NEW: Time Header --}}
+                                    <th>Due Date</th> {{-- NEW: Due Date Header --}}
+                                    <th>Time Added</th>
                                     <th>Status</th>
                                     <th class="pe-4 text-end">Action</th>
                                 </tr>
@@ -120,12 +143,29 @@
                                         {{-- 2. Task Name --}}
                                         <td class="fw-medium text-dark">{{ $task->task }}</td>
 
-                                        {{-- 3. Time Added (Formatted as 12-hour AM/PM) --}}
+                                        {{-- 3. Due Date (NEW) --}}
+                                        <td>
+                                            @if($task->task_date)
+                                                @php
+                                                    $dueDate = \Carbon\Carbon::parse($task->task_date);
+                                                    $isOverdue = $dueDate->isPast() && !$dueDate->isToday() && !$task->iscompleted;
+                                                    $isToday = $dueDate->isToday();
+                                                @endphp
+                                                <span class="due-date-badge {{ $isOverdue ? 'due-date-overdue' : ($isToday ? 'due-date-today' : 'due-date-upcoming') }}">
+                                                    {{ $dueDate->format('M d, Y') }}
+                                                    @if($isOverdue) (Overdue) @elseif($isToday) (Today) @endif
+                                                </span>
+                                            @else
+                                                <span class="text-muted small">No due date</span>
+                                            @endif
+                                        </td>
+
+                                        {{-- 4. Time Added --}}
                                         <td class="text-muted small fw-medium">
                                             {{ $task->created_at->format('h:i A') }}
                                         </td>
 
-                                        {{-- 4. Status --}}
+                                        {{-- 5. Status --}}
                                         <td>
                                             @if($task->iscompleted)
                                                 <span class="badge rounded-pill bg-success px-3 py-2 shadow-sm">Completed</span>
@@ -134,7 +174,7 @@
                                             @endif
                                         </td>
 
-                                        {{-- 5. Action (Buttons) --}}
+                                        {{-- 6. Action (Buttons) --}}
                                         <td class="pe-4 text-end">
                                             @if($task->iscompleted)
                                                 <a href="/markasnotcompleted/{{$task->id}}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">Revert</a>
@@ -151,6 +191,10 @@
                         </table>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
